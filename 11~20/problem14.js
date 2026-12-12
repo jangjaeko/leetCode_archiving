@@ -3,43 +3,44 @@
  * @return {string}
  */
 var longestCommonPrefix = function (strs) {
+  if (!strs || strs.length === 0) return "";
   let result = strs[0].split("");
-  let arr = strs[0].split("");
 
-  for (let j = 1; j < strs.length; j++) {
-    let brr = strs[j].split("");
-    let resultArr = [];
-    for (k = 0; k < brr.length; k++) {
-      if (arr[k] === brr[k]) {
-        resultArr.push(arr[k]);
-      } else {
-        if (k === 0) return "";
-        break;
-      }
+  for (let i = 1; i < strs.length; i++) {
+    let s = strs[0].split("");
+    let ss = strs[i].split("");
+    let temp = [];
+    if (s[0] !== ss[0]) {
+      return "";
     }
-    if (result.length > resultArr.length) {
-      result = resultArr;
+    for (let j = 0; j < ss.length; j++) {
+      if (s[j] === ss[j]) {
+        temp.push(s[j]);
+      } else break;
+    }
+    if (temp.length < result.length) {
+      result = temp;
     }
   }
   return result.join("");
 };
-console.log(longestCommonPrefix(["cir", "car"]));
-var longestCommonPrefix2 = function (strs) {
-  if (!strs || strs.length === 0) return "";
+console.log(longestCommonPrefix(["flower", "flow", "flight"]));
 
-  for (let i = 0; i < strs[0].length; i++) {
-    const char = strs[0][i];
-    console.log("car = " + char);
+// var longestCommonPrefix2 = function (strs) {
+//   if (!strs || strs.length === 0) return "";
 
-    for (let j = 1; j < strs.length; j++) {
-      if (i === strs[j].length || strs[j][i] !== char) {
-        return strs[0].substring(0, i);
-      }
-    }
-  }
+//   for (let i = 0; i < strs[0].length; i++) {
+//     const char = strs[0][i];
 
-  return strs[0];
-};
-// console.log(longestCommonPrefix2(["cir", "car"]));
-const ex = ["asdf", "asdf"];
-console.log(ex[0][2]);
+//     for (let j = 1; j < strs.length; j++) {
+//       if (i === strs[j].length || strs[j][i] !== char) {
+//         return strs[0].substring(0, i);
+//       }
+//     }
+//   }
+
+//   return strs[0];
+// };
+// // console.log(longestCommonPrefix2(["cir", "car"]));
+// const ex = ["asdf", "asdf"];
+// console.log(ex[0][2]);

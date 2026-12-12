@@ -3,7 +3,6 @@
  * @return {number}
  */
 var romanToInt = function (s) {
-  // 로마 숫자 매핑
   const map = {
     I: 1,
     V: 5,
@@ -14,20 +13,19 @@ var romanToInt = function (s) {
     M: 1000,
   };
 
-  let result = 0;
+  let arr = s.split("");
+  let sum = 0;
+  for (let i = 0; i < arr.length; i++) {
+    // console.log(map[arr[i]]);
+    const current = map[arr[i]];
+    const next = map[arr[i + 1]];
 
-  for (let i = 0; i < s.length; i++) {
-    const current = map[s[i]];
-    const next = map[s[i + 1]];
-
-    // 현재 값이 다음 값보다 작으면 빼기
-    if (next && current < next) {
-      result -= current;
+    if (next && next > current) {
+      sum -= current;
     } else {
-      result += current;
+      sum += current;
     }
   }
-
-  return result;
+  return sum;
 };
 console.log(romanToInt("MCMXCIV")); // 1994
