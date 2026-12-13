@@ -4,15 +4,15 @@
  * @return {number}
  */
 var removeElement = function (nums, val) {
-  if (nums.length === 0) return 0;
-  let k = 0;
+  if (nums.length < 1) return 0;
+  let n = 0;
   for (let i = 0; i < nums.length; i++) {
     if (nums[i] !== val) {
-      nums[k] = nums[i];
-      k++;
+      nums[n] = nums[i];
+      n++;
     }
   }
-  return (k, nums.slice(0, k));
+  return n;
 };
 
 console.log(removeElement([0, 1, 2, 2, 3, 0, 4, 2], 2));

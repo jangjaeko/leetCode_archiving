@@ -4,11 +4,13 @@
  * @return {number}
  */
 var strStr = function (haystack, needle) {
+  if (needle.length > haystack.length) return -1;
+
   let result = -1;
-  for (i = 0; i < haystack.length; i++) {
+  for (let i = 0; i <= haystack.length - needle.length; i++) {
     if (haystack.slice(i, i + needle.length) === needle) {
       result = i;
-      break;
+      return result;
     }
   }
   return result;
