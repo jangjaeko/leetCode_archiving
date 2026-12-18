@@ -3,18 +3,13 @@
  * @return {number}
  */
 var mySqrt = function (x) {
-  let i = 1;
-  while (true) {
-    if (i * i > x) {
-      return i - 1;
-    } else if (i * i === x) {
-      return i;
-    } else {
-      i++;
-    }
+  let i = 0;
+  while (i * i <= x) {
+    i++;
   }
+  return i - 1;
 };
-console.log(mySqrt(8));
+console.log(mySqrt(4));
 
 // var mySqrt = function(x) {
 //     let left = 0;
